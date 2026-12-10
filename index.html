@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colloqui di classe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --testo:#3D4742; --tenue:#6B736E; --tenue2:#58615C;
+  --salvia:#4F7A63; --salvia-pieno:#B7D6C4; --salvia-chiaro:#EEF5F0; --salvia-soft:#E7EDE8;
+  --giallo:#FFF4C7; --giallo-testo:#7A5C00;
+  --linea:#E3E8E3; --fondo:#F8F8F4;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#EEF0EC;color:var(--testo);
+  font-family:'Nunito',-apple-system,system-ui,'Segoe UI',sans-serif;font-size:16px;line-height:1.45;
+  -webkit-font-smoothing:antialiased}
+.app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--fondo)}
+@media (min-width:600px){.app{margin:24px auto;min-height:calc(100vh - 48px);border-radius:32px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(60,80,70,.45)}}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--salvia);outline-offset:2px;border-radius:10px}
+.testata{padding:22px 20px;border-radius:0 0 28px 28px;background:var(--giallo);color:var(--testo)}
+.testata .classe{font-weight:800;font-size:27px;line-height:1.05;letter-spacing:-.01em}
+.testata .sotto{font-size:14px;font-weight:700;color:var(--giallo-testo);margin-top:5px}
+.testata .quando{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.testata .quando span{background:rgba(255,255,255,.75);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
+.corpo{padding:18px 20px 40px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:25px;font-weight:800;line-height:1.2}
+h2{margin:8px 0 0;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--tenue)}
+p{margin:0}
+.muto{font-size:14px;font-weight:700;color:var(--tenue);line-height:1.5}
+.scheda{background:#fff;border-radius:22px;box-shadow:0 6px 20px -12px rgba(60,80,70,.28);padding:16px}
+label{display:block;font-size:13px;font-weight:800;color:var(--tenue2);margin-bottom:6px}
+input[type=text],input[type=date],input[type=time],textarea,select{
+  width:100%;padding:0 14px;height:48px;border:1.5px solid #D6DED8;border-radius:14px;background:#fff;font-size:16px;font-weight:700}
+textarea{height:auto;min-height:150px;padding:12px 14px;line-height:1.6;resize:vertical;font-weight:400}
+.due{display:flex;gap:10px}
+.due>div{flex:1 1 0;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{height:40px;padding:0 15px;border-radius:999px;border:1.5px solid var(--linea);background:#fff;
+  font-size:14px;font-weight:700;color:var(--tenue2)}
+.chips button[aria-pressed="true"]{background:var(--salvia-pieno);border-color:var(--salvia-pieno);color:var(--testo);font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border:0;border-radius:999px;
+  background:var(--salvia-pieno);color:var(--testo);font-size:16px;font-weight:800;text-decoration:none}
+.btn.wa{background:#E6F2EC;color:#3F6E58;height:48px;font-size:15px}
+.btn.vuoto{background:#fff;border:1.5px solid #D6DED8;color:var(--tenue2);height:48px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:default}
+.cerca{position:relative}
+.cerca input{height:54px;padding-left:46px;border-color:var(--salvia);border-width:2px}
+.cerca svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--tenue)}
+.elenco{background:#fff;border-radius:22px;box-shadow:0 6px 20px -12px rgba(60,80,70,.28);overflow:hidden}
+.riga{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;border:0;border-top:1px solid var(--linea);
+  background:#fff;text-align:left}
+.riga:first-child{border-top:0}
+.riga .ora{flex:0 0 58px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.riga .ora.num{flex:0 0 32px;color:var(--tenue);font-size:15px}
+.riga .nome{flex:1;min-width:0;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.riga .freccia{color:#B9C6BE;flex:0 0 auto}
+.riga .mini{flex:0 0 34px;height:34px;border-radius:12px;border:1.5px solid var(--linea);background:#fff;
+  color:var(--tenue2);font-size:13px;font-weight:800;padding:0}
+.riga .mini.largo{flex:0 0 auto;padding:0 14px}
+.sceltaOre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px}
+.sceltaOre button{padding:10px 4px;border-radius:14px;border:1.5px solid var(--linea);background:#fff;text-align:center}
+.sceltaOre button b{display:block;font-size:15px;font-weight:800}
+.sceltaOre button small{display:block;font-size:11px;font-weight:700;color:var(--tenue);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sceltaOre button.qui{border-color:var(--salvia);background:var(--salvia-chiaro)}
+.sceltaOre button.manca{background:var(--giallo);border-color:#E7D6B0}
+.sceltaOre button.pieno{opacity:.45}
+.sceltaOre button.manca small{color:var(--giallo-testo)}
+.riga.assente .nome{color:var(--tenue)}
+.riga.assente .ora{color:var(--giallo-testo)}
+.etichetta{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--giallo);
+  color:var(--giallo-testo);font-size:11px;font-weight:800;vertical-align:1px}
+.riga .mini[disabled]{opacity:.3}
+.riga.trovato{background:var(--salvia-chiaro)}
+.riga.trovato .ora{color:var(--salvia)}
+.riga mark{background:#FFF0A8;color:inherit;border-radius:4px;padding:0 1px}
+.vuotoStato{padding:26px 18px;text-align:center}
+.avviso{padding:13px 15px;border-radius:18px;background:var(--giallo);color:var(--giallo-testo);
+  font-size:14px;font-weight:700;line-height:1.5}
+.avviso.verde{background:var(--salvia-chiaro);color:var(--salvia)}
+.anteprima{background:var(--salvia-chiaro);border-radius:18px;padding:14px 16px;font-size:14px;font-weight:700;color:var(--salvia)}
+.piede{padding:4px 20px 34px;text-align:center}
+.piede button{border:0;background:none;color:var(--tenue);font-size:13px;font-weight:800;text-decoration:underline}
+.velo{position:fixed;inset:0;background:rgba(60,70,65,.4);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.foglio{width:100%;max-width:430px;background:#fff;border-radius:26px 26px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:12px}
+@media (min-width:600px){.velo{align-items:center}.foglio{border-radius:26px}}
+.foglio .maniglia{align-self:center;width:42px;height:5px;border-radius:3px;background:#DCE3DD;margin-bottom:4px}
+.foglio .orario{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.msg{width:100%;min-height:150px;padding:12px 14px;border:1.5px solid #D6DED8;border-radius:16px;
+  background:var(--fondo);font-size:14px;font-weight:600;line-height:1.55;resize:vertical}
+.foglio .btn.wa{background:#E6F2EC;color:#3F6E58}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--testo);color:#fff;
+  padding:12px 20px;border-radius:999px;font-size:14px;font-weight:800;z-index:40;max-width:90vw}
+@media (prefers-reduced-motion:no-preference){
+  .toast{animation:su .25s ease}
+  @keyframes su{from{opacity:0;transform:translate(-50%,10px)}}
+}
+.nascosto{display:none !important}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="strato"></div>
+
+<script>
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON = {
+  cerca:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>',
+  freccia:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>',
+  wa:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"></path></svg>',
+  link:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"></path></svg>',
+  cal:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17"></path><path d="M8 3v4"></path><path d="M16 3v4"></path></svg>'
+};
+
+/* ---------- dati nel link ---------- */
+const CHIAVI = ['t','s','d','o','m','n'];           // titolo, scuola, data, ora, minuti, nomi
+function codifica(c){
+  const corto = {t:c.titolo,s:c.scuola,d:c.data,o:c.ora,m:c.minuti,n:c.nomi,h:c.mostraOra?1:0,f:c.fuori||[]};
+  return btoa(unescape(encodeURIComponent(JSON.stringify(corto)))).replace(/=+$/,'');
+}
+function decodifica(txt){
+  try{
+    const o = JSON.parse(decodeURIComponent(escape(atob(txt))));
+    if(!CHIAVI.some(k=>k in o)) return null;
+    return {titolo:o.t||'', scuola:o.s||'', data:o.d||'', ora:o.o||'16:05', minuti:+o.m||10,
+            nomi:Array.isArray(o.n)?o.n:[], mostraOra:o.h===undefined?true:!!o.h,
+            fuori:Array.isArray(o.f)?o.f:[]};
+  }catch(e){ return null; }
+}
+
+/* ---------- orari ---------- */
+function minuti(hhmm){ const [h,m] = String(hhmm||'16:05').split(':').map(Number); return (h||0)*60+(m||0); }
+function orario(min){ return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0'); }
+function turni(c){
+  const base = minuti(c.ora);
+  return c.nomi.map((v,i)=>({
+    nome: String(v||''), libero: !String(v||'').trim(), n:i+1,
+    inizio: orario(base+i*c.minuti), fine: orario(base+(i+1)*c.minuti)
+  }));
+}
+const quantiPresenti = c => c.nomi.filter(v=>String(v||'').trim()).length;
+function dataLunga(iso){
+  if(!iso) return '';
+  const d = new Date(iso+'T12:00:00');
+  if(isNaN(d)) return iso;
+  return d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+}
+const normalizza = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+
+/* ---------- stato ---------- */
+let C = decodifica(location.hash.slice(1)) || null;
+let modifica = C === null;
+let cerca = '';
+let bozza = C ? {...C, nomi:[...C.nomi]}
+  : {titolo:'Colloqui 4ª A', scuola:'', data:new Date().toISOString().slice(0,10), ora:'16:05', minuti:10, nomi:[], mostraOra:true, fuori:[]};
+
+function avviso(msg){
+  const t = document.createElement('div');
+  t.className = 'toast'; t.setAttribute('role','status'); t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2600);
+}
+
+/* ---------- schermata: genitori ---------- */
+function vistaGenitori(){
+  const lista = turni(C);
+  const q = normalizza(cerca);
+  const trovati = q ? lista.filter(r=>!r.libero && normalizza(r.nome).includes(q)) : lista;
+  const righe = trovati.map((r,i)=>{
+    const idx = lista.indexOf(r);
+    let nome = esc(r.nome);
+    if(q){
+      const pos = normalizza(r.nome).indexOf(q);
+      if(pos>-1) nome = esc(r.nome.slice(0,pos))+'<mark>'+esc(r.nome.slice(pos,pos+q.length))+'</mark>'+esc(r.nome.slice(pos+q.length));
+    }
+    const segno = C.mostraOra ? r.inizio : r.n+'.';
+    if(r.libero) return `<div class="riga assente"><span class="ora${C.mostraOra?'':' num'}">${segno}</span><span class="nome">libero</span></div>`;
+    return `<button class="riga${q?' trovato':''}" data-i="${idx}">
+      <span class="ora${C.mostraOra?'':' num'}">${segno}</span><span class="nome">${nome}</span><span class="freccia">${ICON.freccia}</span></button>`;
+  }).join('');
+
+  return `
+  <div class="testata">
+    <div class="classe">${esc(C.titolo||'Colloqui')}</div>
+    ${C.scuola?`<div class="sotto">${esc(C.scuola)}</div>`:''}
+    <div class="quando">
+      ${C.data?`<span>${esc(dataLunga(C.data))}</span>`:''}
+      <span>dalle ${esc(C.ora)}</span>
+      <span>${C.minuti} min a famiglia</span>
+    </div>
+  </div>
+  <div class="corpo">
+    <p class="muto">${C.mostraOra?'Cerca il nome di tuo figlio: accanto trovi l\'ora del vostro colloquio.'
+      :'I colloqui seguono questo ordine, dalle '+esc(C.ora)+'. Cerca il nome di tuo figlio per vedere il vostro turno.'}</p>
+    <div class="cerca">${ICON.cerca}<input id="q" type="text" inputmode="search" autocomplete="off" placeholder="Cerca il nome" value="${esc(cerca)}" aria-label="Cerca il nome di tuo figlio"></div>
+    ${lista.length? `<div class="elenco">${righe || `<div class="vuotoStato muto">Nessun nome trovato.<br>Controlla come è scritto, oppure scorri tutta la lista.</div>`}</div>`
+      : `<div class="avviso">La lista degli alunni non è ancora stata inserita.</div>`}
+    <a class="btn wa" id="manda" href="#">${ICON.wa}Manda la lista nel gruppo</a>
+  </div>
+  <div class="piede"><button id="apriModifica">Sei la rappresentante? Modifica gli orari</button></div>`;
+}
+
+/* ---------- schermata: rappresentante ---------- */
+function anteprimaHtml(b){
+  if(!b.nomi.length) return `<div class="avviso">Scrivi i nomi degli alunni per vedere gli orari.</div>`;
+  const l = turni(b);
+  return `<div class="anteprima">${quantiPresenti(b)} alunni, dalle ${esc(b.ora)} alle ${esc(l[l.length-1].fine)}.<br>
+    Primo turno: ${esc(l[0].nome)} alle ${esc(l[0].inizio)}. Ultimo: ${esc(l[l.length-1].nome)} alle ${esc(l[l.length-1].inizio)}.</div>`;
+}
+function vistaModifica(){
+  const durate = [5,10,15,20];
+  return `
+  <div class="testata">
+    <div class="classe">Prepara i colloqui</div>
+    <div class="sotto">Lo vedi solo tu. I genitori riceveranno la lista già pronta.</div>
+  </div>
+  <div class="corpo">
+    <div class="scheda">
+      <label for="titolo">Titolo</label>
+      <input id="titolo" type="text" value="${esc(bozza.titolo)}" placeholder="Colloqui 4ª A">
+      <div style="height:12px"></div>
+      <label for="scuola">Scuola (facoltativo)</label>
+      <input id="scuola" type="text" value="${esc(bozza.scuola)}" placeholder="Primaria Michele Bello">
+      <div style="height:12px"></div>
+      <div class="due">
+        <div><label for="data">Giorno</label><input id="data" type="date" value="${esc(bozza.data)}"></div>
+        <div><label for="ora">Dalle ore</label><input id="ora" type="time" value="${esc(bozza.ora)}"></div>
+      </div>
+      <div style="height:12px"></div>
+      <label>Minuti per famiglia</label>
+      <div class="chips" id="durate">
+        ${durate.map(d=>`<button type="button" data-d="${d}" aria-pressed="${bozza.minuti===d}">${d} min</button>`).join('')}
+        <button type="button" id="altraDurata" aria-pressed="${durate.includes(bozza.minuti)?'false':'true'}">${durate.includes(bozza.minuti)?'altro':bozza.minuti+' min'}</button>
+      </div>
+      <div style="height:14px"></div>
+      <label>Cosa vedono i genitori accanto al nome</label>
+      <div class="chips" id="comeOra">
+        <button type="button" data-h="1" aria-pressed="${bozza.mostraOra}">L'orario</button>
+        <button type="button" data-h="0" aria-pressed="${!bozza.mostraOra}">Solo l'ordine</button>
+      </div>
+      <p class="muto" style="margin-top:8px">${bozza.mostraOra?'Ogni bambino ha il suo orario fisso, anche nel messaggio WhatsApp.'
+        :'La lista mostra solo l\'ordine dei turni. L\'orario di ciascuno resta visibile toccando il nome, come indicazione.'}</p>
+    </div>
+
+    <div class="scheda">
+      <label for="nomi">Alunni della classe, uno per riga</label>
+      <textarea id="nomi" placeholder="Sofia Aiello&#10;Leonardo Barbaro&#10;Giulia Commisso">${esc(bozza.nomi.join('\n'))}</textarea>
+      <p class="muto" style="margin-top:8px">Il primo nome prende le ${esc(bozza.ora)}, il secondo i ${bozza.minuti} minuti dopo e così via. Dopo potrai spostare i bambini senza toccare gli orari.</p>
+      <div style="height:10px"></div>
+      <div class="chips">
+        <button type="button" id="ordina">Ordina A-Z</button>
+        <button type="button" id="inverti">Inverti</button>
+      </div>
+    </div>
+
+    <div id="anteprima">${anteprimaHtml(bozza)}</div>
+
+    <button class="btn" id="salva" ${bozza.nomi.length?'':'disabled'}>Crea la lista</button>
+    ${C?`<button class="btn vuoto" id="annulla">Annulla</button>`:''}
+  </div>`;
+}
+
+/* ---------- schermata: link pronto ---------- */
+function vistaPronta(){
+  const l = turni(C);
+  return `
+  <div class="testata">
+    <div class="classe">Lista pronta</div>
+    <div class="sotto">${quantiPresenti(C)} alunni, dalle ${esc(C.ora)} alle ${esc(l[l.length-1].fine)}</div>
+  </div>
+  <div class="corpo">
+    <div class="avviso verde">Manda la lista nel gruppo della classe: ogni genitore legge subito l'orario di suo figlio.</div>
+    <a class="btn" id="manda2" href="#">${ICON.wa}Manda la lista su WhatsApp</a>
+    <button class="btn vuoto" id="copia">${ICON.link}${incorniciata?'Copia la lista':'Copia il link'}</button>
+    <button class="btn vuoto" id="vedi">Guarda come lo vedono i genitori</button>
+    <h2>Gli orari</h2>
+    <p class="muto">Gli orari restano fissi. Se un genitore chiede di spostarsi, premi «Sposta» e scegli l'ora libera o quella con cui fare cambio.</p>
+    <div class="elenco">${l.map((r,i)=> r.libero
+      ? `<div class="riga assente"><span class="ora">${r.inizio}</span><span class="nome">libero</span>
+         ${C.fuori.length?`<button class="mini largo" data-metti="${i}">Metti qui</button>`:''}</div>`
+      : `<div class="riga"><span class="ora">${r.inizio}</span><span class="nome">${esc(r.nome)}</span>
+         <button class="mini largo" data-sposta="${i}">Sposta</button></div>`).join('')}</div>
+    ${C.fuori.length?`<h2>Non vengono</h2>
+      <div class="elenco">${C.fuori.map((nome,k)=>`<div class="riga">
+        <span class="nome">${esc(nome)}</span>
+        <button class="mini largo" data-rimetti="${k}">Rimetti</button></div>`).join('')}</div>`:''}
+    <button class="btn vuoto" id="rimodifica">Cambia qualcosa</button>
+  </div>`;
+}
+
+/* ---------- foglio del singolo turno ---------- */
+function apriTurno(i){
+  const r = turni(C)[i];
+  const strato = $('#strato');
+  strato.innerHTML = `<div class="velo" id="velo"><div class="foglio" role="dialog" aria-modal="true" aria-label="Turno di ${esc(r.nome)}">
+    <span class="maniglia"></span>
+    <div style="font-size:14px;font-weight:800;color:var(--tenue)">${esc(r.nome)}</div>
+    <div class="orario">${C.mostraOra? r.inizio+'–'+r.fine : 'Turno n. '+r.n}</div>
+    <div class="muto">${C.mostraOra?'':'Verso le '+r.inizio+', secondo come scorrono i colloqui. '}${esc(dataLunga(C.data))}${C.scuola?' · '+esc(C.scuola):''}</div>
+    <a class="btn" id="ics" href="#">${ICON.cal}Aggiungi al calendario</a>
+    <div class="muto" style="text-align:center">Per cambiare turno parlane con la rappresentante: lo sposta lei in un attimo.</div>
+    <button class="btn vuoto" id="chiudi">Chiudi</button>
+  </div></div>`;
+  $('#chiudi').onclick = ()=> strato.innerHTML='';
+  $('#velo').onclick = e => { if(e.target.id==='velo') strato.innerHTML=''; };
+  $('#ics').onclick = e => { e.preventDefault(); scaricaIcs(r); };
+}
+async function scaricaIcs(r){
+  if(!C.data){ avviso('Manca il giorno del colloquio'); return; }
+  const g = (t)=> C.data.replace(/-/g,'')+'T'+t.replace(':','')+'00';
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Colloqui//IT','BEGIN:VEVENT',
+    'UID:'+Date.now()+'@colloqui','DTSTAMP:'+g(r.inizio),'DTSTART:'+g(r.inizio),'DTEND:'+g(r.fine),
+    'SUMMARY:'+(C.titolo||'Colloquio')+' – '+r.nome, C.scuola?'LOCATION:'+C.scuola:'',
+    'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+  try{
+    const d = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+    if(d){ await d.save({filename:'colloquio.ics', data:ics}); return; }
+  }catch(e){ /* si prosegue con il salvataggio normale */ }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download = 'colloquio.ics'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}
+
+function apriMessaggio(titolo, nota, testo, numero){
+  const num = String(numero||'').replace(/[^0-9]/g,'');
+  const strato = $('#strato');
+  strato.innerHTML = `<div class="velo" id="velo"><div class="foglio" role="dialog" aria-modal="true" aria-label="${esc(titolo)}">
+    <span class="maniglia"></span>
+    <div style="font-size:18px;font-weight:800">${esc(titolo)}</div>
+    <div class="muto">${esc(nota)}</div>
+    <textarea id="testoMsg" class="msg" readonly rows="8">${esc(testo)}</textarea>
+    <button class="btn" id="copiaMsg">${ICON.link}Copia il testo</button>
+    <a class="btn wa" id="apriWa" href="https://wa.me/${num}?text=${encodeURIComponent(testo)}" target="_blank" rel="noopener">${ICON.wa}Apri WhatsApp</a>
+    <div class="muto" style="text-align:center">Se WhatsApp non si apre, copia il testo e incollalo nella chat.</div>
+    <button class="btn vuoto" id="chiudi">Chiudi</button>
+  </div></div>`;
+  const area = $('#testoMsg');
+  $('#copiaMsg').onclick = async ()=>{
+    try{ await navigator.clipboard.writeText(testo); avviso('Testo copiato'); return; }catch(e){}
+    try{ area.focus(); area.select(); area.setSelectionRange(0, testo.length);
+      if(document.execCommand('copy')){ avviso('Testo copiato'); return; } }catch(e){}
+    area.focus(); area.select(); avviso('Tieni premuto sul testo e scegli Copia');
+  };
+  $('#chiudi').onclick = ()=> strato.innerHTML='';
+  $('#velo').onclick = e => { if(e.target.id==='velo') strato.innerHTML=''; };
+}
+
+function apriScelta(i){
+  const l = turni(C);
+  const r = l[i];
+  const strato = $('#strato');
+  const celle = l.map((x,j)=>`<button data-j="${j}" class="${j===i?'qui':''}${x.libero?' manca':''}">
+      <b>${x.inizio}</b><small>${j===i?'adesso qui':(x.libero?'libero':esc(x.nome))}</small></button>`).join('');
+  strato.innerHTML = `<div class="velo" id="velo"><div class="foglio" role="dialog" aria-modal="true" aria-label="Sposta ${esc(r.nome)}">
+    <span class="maniglia"></span>
+    <div style="font-size:18px;font-weight:800">Sposta ${esc(r.nome)}</div>
+    <div class="muto">Tocca il nuovo orario: se è libero lo prende, se c'è un altro bambino i due fanno cambio.</div>
+    <div class="sceltaOre">${celle}</div>
+    <button class="btn vuoto" id="manca">${esc(r.nome)} non viene</button>
+    <button class="btn vuoto" id="chiudi">Annulla</button>
+  </div></div>`;
+  $('#chiudi').onclick = ()=> strato.innerHTML='';
+  $('#velo').onclick = e => { if(e.target.id==='velo') strato.innerHTML=''; };
+  $('#manca').onclick = ()=>{
+    const n = [...C.nomi]; n[i] = '';
+    salva(n, [...C.fuori, r.nome]);
+    avviso(r.nome+' tolto dalla lista: le '+r.inizio+' sono libere');
+    strato.innerHTML=''; disegna();
+  };
+  strato.querySelectorAll('.sceltaOre button').forEach(b=> b.onclick = ()=>{
+    const j = +b.dataset.j;
+    if(j!==i){
+      const n = [...C.nomi];
+      const t = n[i]; n[i] = n[j]; n[j] = t;
+      salva(n, C.fuori);
+      const altro = l[j];
+      avviso(altro.libero ? `${r.nome} alle ${altro.inizio}` : `${r.nome} alle ${altro.inizio}, ${altro.nome} alle ${r.inizio}`);
+    }
+    strato.innerHTML=''; disegna();
+  });
+}
+function salva(nomi, fuori){ C = {...C, nomi, fuori}; history.replaceState(null,'','#'+codifica(C)); }
+
+function apriDove(k){                       // rimettere in lista chi non veniva
+  const nome = C.fuori[k];
+  const l = turni(C);
+  const strato = $('#strato');
+  const celle = l.map((x,j)=>`<button data-j="${j}" class="${x.libero?'manca':'pieno'}" ${x.libero?'':'disabled'}>
+      <b>${x.inizio}</b><small>${x.libero?'libero':esc(x.nome)}</small></button>`).join('');
+  const liberi = l.filter(x=>x.libero).length;
+  strato.innerHTML = `<div class="velo" id="velo"><div class="foglio" role="dialog" aria-modal="true" aria-label="Rimetti ${esc(nome)}">
+    <span class="maniglia"></span>
+    <div style="font-size:18px;font-weight:800">Rimetti ${esc(nome)}</div>
+    <div class="muto">${liberi?'Tocca un orario libero.':'Non ci sono orari liberi: puoi metterlo in coda, dopo l\'ultimo.'}</div>
+    <div class="sceltaOre">${celle}</div>
+    <button class="btn" id="coda">Mettilo in coda alle ${orario(minuti(C.ora)+C.nomi.length*C.minuti)}</button>
+    <button class="btn vuoto" id="chiudi">Annulla</button>
+  </div></div>`;
+  const togli = ()=> C.fuori.filter((_,x)=>x!==k);
+  $('#chiudi').onclick = ()=> strato.innerHTML='';
+  $('#velo').onclick = e => { if(e.target.id==='velo') strato.innerHTML=''; };
+  $('#coda').onclick = ()=>{ salva([...C.nomi, nome], togli());
+    avviso(nome+' in coda alle '+turni(C)[C.nomi.length-1].inizio); strato.innerHTML=''; disegna(); };
+  strato.querySelectorAll('.sceltaOre button:not([disabled])').forEach(b=> b.onclick = ()=>{
+    const j = +b.dataset.j; const n = [...C.nomi]; n[j] = nome;
+    salva(n, togli()); avviso(nome+' alle '+l[j].inizio); strato.innerHTML=''; disegna();
+  });
+}
+
+function apriChi(j){                        // chi mettere in un orario libero
+  const strato = $('#strato');
+  const righe = C.fuori.map((nome,k)=>`<button class="riga" data-k="${k}"><span class="nome">${esc(nome)}</span><span class="freccia">${ICON.freccia}</span></button>`).join('');
+  strato.innerHTML = `<div class="velo" id="velo"><div class="foglio" role="dialog" aria-modal="true" aria-label="Chi mettere alle ${turni(C)[j].inizio}">
+    <span class="maniglia"></span>
+    <div style="font-size:18px;font-weight:800">Chi va alle ${turni(C)[j].inizio}?</div>
+    <div class="muto">Fra chi era stato tolto dalla lista.</div>
+    <div class="elenco">${righe}</div>
+    <button class="btn vuoto" id="chiudi">Annulla</button>
+  </div></div>`;
+  $('#chiudi').onclick = ()=> strato.innerHTML='';
+  $('#velo').onclick = e => { if(e.target.id==='velo') strato.innerHTML=''; };
+  strato.querySelectorAll('.elenco .riga').forEach(b=> b.onclick = ()=>{
+    const k = +b.dataset.k; const nome = C.fuori[k];
+    const n = [...C.nomi]; n[j] = nome;
+    salva(n, C.fuori.filter((_,x)=>x!==k));
+    avviso(nome+' alle '+turni(C)[j].inizio); strato.innerHTML=''; disegna();
+  });
+}
+
+/* ---------- link e condivisione ---------- */
+const incorniciata = (()=>{ try{ return window.top !== window.self; }catch(e){ return true; } })();
+function linkPubblico(){ return location.origin + location.pathname + '#' + codifica(C); }
+function testoWhatsApp(){
+  const l = turni(C);
+  const testa = `${C.titolo||'Colloqui'}${C.data?' – '+dataLunga(C.data):''}\n`
+    + (C.mostraOra ? `${C.minuti} minuti a famiglia. Questi sono gli orari:` : `Si comincia alle ${C.ora}, in quest'ordine. ${C.minuti} minuti a famiglia.`)
+    + `${C.scuola?'\n'+C.scuola:''}\n`;
+  const righe = l.map(r=>{
+    const testa = C.mostraOra ? `${r.inizio}  ` : `${r.n}. `;
+    return testa + (r.libero ? 'libero' : r.nome);
+  }).join('\n');
+  const coda = (incorniciata ? '' : '\n\nLa stessa lista, con la ricerca per nome:\n'+linkPubblico());
+  return testa + '\n' + righe + coda;
+}
+function condividi(){
+  apriMessaggio('Manda la lista', 'Incollala nel gruppo della classe: i genitori la leggono direttamente lì.', testoWhatsApp(), '');
+}
+
+/* ---------- disegna ---------- */
+let schermata = C ? 'genitori' : 'modifica';
+function disegna(){
+  const app = $('#app');
+  app.innerHTML = modifica ? vistaModifica() : (schermata==='pronta' ? vistaPronta() : vistaGenitori());
+  if(modifica) legaModifica(); else if(schermata==='pronta') legaPronta(); else legaGenitori();
+}
+function legaGenitori(){
+  const q = $('#q');
+  if(q) q.oninput = e => { cerca = e.target.value; const sel = e.target.selectionStart; disegna();
+    const n = $('#q'); if(n){ n.focus(); try{ n.setSelectionRange(sel,sel); }catch(_){}} };
+  app.querySelectorAll('.riga[data-i]').forEach(b=> b.onclick = ()=> apriTurno(+b.dataset.i));
+  const m = $('#manda'); if(m) m.onclick = e => { e.preventDefault(); condividi(); };
+  $('#apriModifica').onclick = ()=>{ bozza = {...C, nomi:[...C.nomi]}; modifica = true; disegna(); };
+}
+function legaPronta(){
+  $('#manda2').onclick = e => { e.preventDefault(); condividi(); };
+  $('#copia').onclick = async ()=>{
+    const t = incorniciata ? testoWhatsApp() : linkPubblico();
+    try{ await navigator.clipboard.writeText(t); avviso(incorniciata?'Lista copiata':'Link copiato'); }
+    catch(e){ prompt('Copia e incolla:', t); }
+  };
+  $('#vedi').onclick = ()=>{ schermata='genitori'; cerca=''; disegna(); window.scrollTo(0,0); };
+  $('#rimodifica').onclick = ()=>{ bozza = {...C, nomi:[...C.nomi]}; modifica = true; disegna(); };
+  app.querySelectorAll('button[data-sposta]').forEach(b=> b.onclick = ()=> apriScelta(+b.dataset.sposta));
+  app.querySelectorAll('button[data-metti]').forEach(b=> b.onclick = ()=> apriChi(+b.dataset.metti));
+  app.querySelectorAll('button[data-rimetti]').forEach(b=> b.onclick = ()=> apriDove(+b.dataset.rimetti));
+}
+function legaModifica(){
+  const leggi = ()=>({
+    titolo: $('#titolo').value.trim(),
+    scuola: $('#scuola').value.trim(),
+    data: $('#data').value,
+    ora: $('#ora').value || '16:05',
+    minuti: bozza.minuti,
+    mostraOra: bozza.mostraOra,
+    fuori: bozza.fuori || [],
+    nomi: $('#nomi').value.split('\n').map(s=>s.trim()).filter(Boolean)
+  });
+  const tocca = ()=>{                       // aggiorna i dati senza ridisegnare: non si perde quello che si sta scrivendo
+    bozza = leggi();
+    const a = $('#anteprima'); if(a) a.innerHTML = anteprimaHtml(bozza);
+    const b = $('#salva'); if(b) b.disabled = !bozza.nomi.length;
+  };
+  ['#titolo','#scuola','#nomi','#data','#ora'].forEach(sel=>{
+    const el = $(sel); if(el){ el.oninput = tocca; el.onchange = tocca; }
+  });
+  $('#durate').querySelectorAll('button[data-d]').forEach(b=> b.onclick = ()=>{ bozza = {...leggi(), minuti:+b.dataset.d}; disegna(); });
+  $('#comeOra').querySelectorAll('button[data-h]').forEach(b=> b.onclick = ()=>{ bozza = {...leggi(), mostraOra:b.dataset.h==='1'}; disegna(); });
+  $('#altraDurata').onclick = ()=>{
+    const v = prompt('Quanti minuti per ogni famiglia?', bozza.minuti);
+    const n = Math.max(1, Math.min(120, parseInt(v,10)||0));
+    if(n){ bozza = {...leggi(), minuti:n}; disegna(); }
+  };
+  $('#ordina').onclick = ()=>{ const v = leggi(); v.nomi.sort((a,b)=>a.localeCompare(b,'it')); bozza = v; disegna(); };
+  $('#inverti').onclick = ()=>{ const v = leggi(); v.nomi.reverse(); bozza = v; disegna(); };
+  $('#salva').onclick = ()=>{
+    const v = leggi();
+    if(!v.nomi.length){ avviso('Scrivi almeno un nome'); return; }
+    C = v; modifica = false; schermata = 'pronta';
+    history.replaceState(null,'','#'+codifica(C));
+    disegna(); window.scrollTo(0,0);
+  };
+  const ann = $('#annulla'); if(ann) ann.onclick = ()=>{ modifica=false; schermata='genitori'; disegna(); };
+}
+const app = $('#app');
+window.addEventListener('hashchange', ()=>{
+  const nuovo = decodifica(location.hash.slice(1));
+  if(nuovo){ C = nuovo; modifica=false; schermata='genitori'; cerca=''; $('#strato').innerHTML=''; disegna(); }
+});
+disegna();
+</script>
+</body>
+</html>
